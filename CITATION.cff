@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript when using this research software."
-title: "Fixed-Budget Lower-Tail Risk Alert Allocation in Day-Ahead and Real-Time Electricity Markets"
+title: "Core-preserving risk screening of day-ahead–real-time electricity price spreads with deep quantile regression"
 type: software
 license: BSD-3-Clause
 authors:
   - family-names: Zhu
     given-names: Jiawei
-    affiliation: Zhejiang University of Technology
+    affiliation: Baima Lake Laboratory
   - family-names: Hou
     given-names: Peng
     affiliation: Tianjin University
@@ -25,5 +25,5 @@ authors:
 
 repository-code: "https://github.com/BambooSeeker/electricity-market-risk-allocation"
 url: "https://github.com/BambooSeeker/electricity-market-risk-allocation"
-version: "1.0.0"
-date-released: "2026-10-05"
+version: "1.1.0"
+date-released: "2026-12-04"

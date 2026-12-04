@@ -1,8 +1,21 @@
 # Fixed-budget electricity-market risk allocation
 
-Research software for **Fixed-Budget Lower-Tail Risk Alert Allocation in Day-Ahead and Real-Time Electricity Markets**.
+Research software for **Core-preserving risk screening of day-ahead–real-time electricity price spreads with deep quantile regression**.
 
 The repository implements protected-core selection, fixed-count boundary exchange, the conditional score–membership frontier, NYISO reconstruction and evaluation, and the capacity-value analysis. Author-owned code is released under BSD-3-Clause. Data retain their providers' terms.
+
+## Version 1.1.0
+
+The revised study adds a full year of NYISO temporal validation and daily decisions on the six additional months. From the repository root:
+
+```sh
+python revision/nyiso_temporal/nyiso_temporal_replay.py --out results/temporal_replay
+python revision/daily_admission/sequential_r17.py --data revision/nyiso_temporal/data --out results/daily_replay
+```
+
+The first run checks both calibration references in 132 zone-months; the second reports daily allocations under the same monthly capacity. The input panels, original NYISO source links, checksums, expected outputs and code are under `revision/`. The READMEs in the two analysis directories give the input schema and optional model-profiling commands. For the first run use the environment in `revision/nyiso_temporal/requirements.txt`. Author-owned code is BSD-3-Clause; NYISO materials retain their provider terms.
+
+`revision/restricted_input_analyses/` contains the component, boundary, calibration, matched-origin and fixed-policy capacity analyses. Full Zhejiang interval records are not distributed. The original aggregate capacity benchmark below belongs to v1.0.0; the revised Table 11 holds each policy fixed as capacity varies.
 
 ## Installation
 
@@ -74,6 +87,6 @@ The command reconstructs Figure 7 from the NYISO outputs. Rendered figures and a
 
 ## Citation and contact
 
-Citation metadata are in `CITATION.cff`; file checksums are in `docs/release_manifest.json`. Version 1.0.0 accompanies the Energy submission manuscript; no article DOI has been assigned.
+Citation metadata are in `CITATION.cff`; the original v1.0.0 checksums are in `docs/release_manifest.json`, and checksums for the new files are in `revision/SHA256SUMS`. Version 1.1.0 accompanies the revised manuscript; no article DOI has been assigned.
 
 Corresponding author: Peng Hou, Tianjin University, houpeng2026@tju.edu.cn.
