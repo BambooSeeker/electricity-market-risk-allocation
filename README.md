@@ -4,7 +4,11 @@ Research software for **Core-preserving risk screening of day-ahead–real-time 
 
 The repository implements protected-core selection, fixed-count boundary exchange, the conditional score–membership frontier, NYISO reconstruction and evaluation, and the capacity-value analysis. Author-owned code is released under BSD-3-Clause. Data retain their providers' terms.
 
-## Version 1.1.0
+## Version 1.1.1: Zhejiang coverage
+
+Run `python revision/zhejiang_coverage/reproduce.py` to calculate Recall and ExcessShare from five pooled rank bands, including the two Zhejiang headline results at 30% capacity. The [data definition and authorized export procedure](revision/zhejiang_coverage/README.md) describe the monthly selection and pooling rules. The calculator runs offline with the Python standard library.
+
+## Version 1.1.0: NYISO extension
 
 The revised study adds a full year of NYISO temporal validation and daily decisions on the six additional months. From the repository root:
 
@@ -87,6 +91,6 @@ The command reconstructs Figure 7 from the NYISO outputs. Rendered figures and a
 
 ## Citation and contact
 
-Citation metadata are in `CITATION.cff`; the original v1.0.0 checksums are in `docs/release_manifest.json`, and checksums for the new files are in `revision/SHA256SUMS`. Version 1.1.0 accompanies the revised manuscript; no article DOI has been assigned.
+Citation metadata are in `CITATION.cff`; the original v1.0.0 checksums are in `docs/release_manifest.json`, and checksums for the new files are in `revision/SHA256SUMS`. Version 1.1.1 accompanies the revised manuscript; no article DOI has been assigned.
 
 Corresponding author: Peng Hou, Tianjin University, houpeng2026@tju.edu.cn.

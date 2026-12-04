@@ -1,0 +1,11 @@
+# Zhejiang full-ranking coverage
+
+From the repository root, run `python revision/zhejiang_coverage/reproduce.py`. The calculator uses the Python standard library and the adjacent five-row `bands.csv`. No installation, network, authorized input or fitted model is needed.
+
+**Evaluation unit.** The full Quantile-MLP ranking uses the frozen composite score `c22_deep_w20` in each of the six Zhejiang evaluation months. For each capacity percentage b, take the first ceil(b*n/100) intervals in descending score order, breaking ties chronologically. Successive cutoffs at 10, 20, 30 and 40% partition each monthly ranking; the final band contains the remainder. Counts and threshold excess are then pooled across all six months within each band. A boundary interval belongs to exactly one band.
+
+**Arithmetic.** The CSV records the number of half-hours, the number of lower-tail events (spread at or below the study threshold) and the sum of positive threshold excess in CNY/MWh. To evaluate a cutoff, sum the selected bands, divide the selected event count by the all-band event count for Recall and the selected excess by the all-band excess for ExcessShare. Pool the numerators and denominators before dividing. Source excesses are on a 0.001 grid; the exporter checks the precision and sums integer milli-units. Round percentages only for display.
+
+The 30% cutoff reproduces the unrestricted full-ranking entry in Table 6. The 10-40% cutoffs give the full-ranking captured-excess column of revised Table 11, which holds each policy fixed across capacities. The historical mixed-policy benchmark in `results/capacity_value/` is a separate analysis.
+
+**Provenance and access.** For authorized users, `python revision/zhejiang_coverage/aggregate_authorized.py --input /path/to/authorized_alert_audit.csv --output bands.csv` rebuilds the band totals and checks the reconstructed 30% selection against every frozen full-ranking flag. The public table contains no interval labels, dates, unit identifiers, scores or settlements. Model refitting, identifying individual alerts and regenerating interval-level figures require provider-authorized records. The license on the code does not grant access to those records.
